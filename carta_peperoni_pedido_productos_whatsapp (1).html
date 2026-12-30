@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7f1018">
+<title>PepeRoni Pizzería | Nuestra carta</title>
+<style>
+:root{
+  --vino:#86131b; --vino-oscuro:#510b11; --crema:#fff8e9;
+  --papel:#f7ecd7; --tinta:#2b211b; --dorado:#c69b52;
+  --linea:#ddc9a8; --sombra:0 12px 34px rgba(58,25,12,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--tinta);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(198,155,82,.13),transparent 28rem),
+    radial-gradient(circle at 90% 85%,rgba(134,19,27,.07),transparent 30rem),
+    #efe2ca;
+}
+header{
+  text-align:center;padding:48px 20px 34px;color:var(--crema);
+  background:linear-gradient(135deg,var(--vino-oscuro),var(--vino) 60%,#a52b25);
+  border-bottom:5px solid var(--dorado);
+}
+.brand{font-size:clamp(2.8rem,8vw,5.5rem);font-weight:bold;font-style:italic;letter-spacing:-3px;line-height:1}
+.brand span{color:#f0c77e}
+.tagline{margin:12px 0 0;font:600 .82rem/1.4 Arial,sans-serif;letter-spacing:.35em}
+header h1{font-size:clamp(1.55rem,4vw,2.7rem);font-weight:normal;margin:27px 0 0}
+header p{font:italic 1rem Arial,sans-serif;color:#f6dfbd;margin:9px 0 0}
+nav{
+  position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:8px;
+  flex-wrap:wrap;padding:12px;background:rgba(81,11,17,.96);backdrop-filter:blur(8px)
+}
+nav a{
+  color:#fff4df;text-decoration:none;font:700 .8rem Arial,sans-serif;
+  padding:9px 13px;border:1px solid rgba(255,255,255,.25);border-radius:30px
+}
+nav a:hover{background:#fff4df;color:var(--vino)}
+main{width:min(1120px,92%);margin:32px auto 60px}
+.panel{
+  background:rgba(255,248,233,.94);border:1px solid var(--linea);
+  box-shadow:var(--sombra);padding:clamp(18px,4vw,38px);margin:24px 0;
+  position:relative
+}
+.panel:before{content:"";position:absolute;inset:8px;border:1px solid rgba(198,155,82,.32);pointer-events:none}
+.section-title{
+  color:var(--vino);text-align:center;font-size:clamp(1.8rem,4vw,2.7rem);
+  font-style:italic;font-weight:normal;margin:0 0 8px
+}
+.section-sub{text-align:center;color:#80644a;font:italic .9rem Arial,sans-serif;margin:0 0 25px}
+.table-wrap{overflow-x:auto;position:relative}
+table{width:100%;border-collapse:collapse;min-width:680px;font-family:Arial,sans-serif}
+th{background:var(--vino);color:white;padding:14px 10px;font-size:.93rem}
+td{padding:12px 10px;border:1px solid #d8c5a5;text-align:center;font-weight:700}
+td:first-child{text-align:left;width:38%;font-weight:400}
+td:first-child strong{display:block;font-size:1.05rem;color:#281b16}
+td:first-child small{display:block;font-size:.76rem;line-height:1.35;color:#6d5746;margin-top:3px}
+.premium{color:var(--vino)}
+.price{white-space:nowrap;font-size:1.05rem}
+.note{font:italic .85rem Arial,sans-serif;color:#80644a;text-align:center;margin:17px 0 0}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.menu-column{padding:0 16px;border-right:1px solid var(--linea)}
+.menu-column:last-child{border:0}
+.menu-column h3{
+  margin:0 0 18px;background:var(--vino);color:white;text-align:center;
+  padding:12px 8px;font:700 1.05rem Arial,sans-serif;border-radius:4px;
+  border-bottom:3px solid var(--dorado)
+}
+.menu-item{display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+  padding:8px 0;border-bottom:1px dotted #b99d79;font:1rem Arial,sans-serif}
+.menu-item span:first-child{flex:1}
+.menu-item b{white-space:nowrap;color:var(--vino)}
+.promo{
+  margin-top:18px;padding:12px;text-align:center;background:#f0d69e;
+  border:1px solid var(--dorado);color:var(--vino-oscuro);
+  font:bold .9rem Arial,sans-serif
+}
+.slogan{text-align:center;color:var(--vino);font-style:italic;font-size:1.2rem;margin:30px 0 0}
+footer{text-align:center;background:var(--vino-oscuro);color:#f7e6c9;padding:25px 16px;
+  font: .85rem Arial,sans-serif}
+footer strong{display:block;font:italic bold 1.5rem Georgia,serif;margin-bottom:7px}
+@media(max-width:760px){
+ .columns{grid-template-columns:1fr;gap:24px}
+ .menu-column{border-right:0;border-bottom:1px solid var(--linea);padding:0 2px 20px}
+ .menu-column:last-child{border-bottom:0;padding-bottom:0}
+ header{padding-top:36px}
+}
+/* Controles de cantidad y pedido móvil */
+.qty-control{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-family:Arial,sans-serif}
+.qty-control button{width:30px;height:30px;border:0;border-radius:50%;background:var(--vino);color:#fff;font-size:1.15rem;font-weight:bold;line-height:1;cursor:pointer;touch-action:manipulation}
+.qty-control button:active{transform:scale(.94)}
+.qty-control output{min-width:18px;text-align:center;font-weight:700;color:var(--vino)}
+.add-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.order-panel{position:sticky;bottom:10px;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ background:#fff8e9;border:2px solid var(--vino);border-radius:14px;padding:12px 16px;box-shadow:0 8px 25px rgba(40,10,10,.22);font-family:Arial,sans-serif}
+.order-panel strong{color:var(--vino)}
+.whatsapp-btn{border:0;border-radius:30px;background:#168b4b;color:white;padding:13px 18px;font-weight:800;font-size:.95rem;cursor:pointer;touch-action:manipulation}
+.whatsapp-btn:disabled{opacity:.45;cursor:not-allowed}
+.item-qty{display:flex;justify-content:flex-end;margin-top:7px}
+.item-qty .qty-control button{width:27px;height:27px}
+@media(max-width:760px){
+ body{font-family:Arial,sans-serif}
+ main{width:94%;margin:16px auto 30px}
+ .panel{padding:18px 14px;margin:15px 0}
+ .panel:before{inset:5px}
+ nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+ nav a{flex:0 0 auto}
+ .table-wrap{overflow:visible}
+ table{min-width:0;display:block}
+ thead{display:none}
+ tbody{display:grid;grid-template-columns:1fr;gap:10px}
+ tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+  border:1px solid var(--linea);border-radius:10px;padding:12px;background:#fffdf7}
+ tbody td{border:0;padding:3px 2px;text-align:left;font-size:.9rem}
+ tbody td:first-child{grid-column:1/-1;width:auto}
+ tbody td:not(:first-child){display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+ tbody td:not(:first-child)::before{font-size:.68rem;color:#80644a;font-weight:700}
+ tbody td:nth-child(2)::before{content:"PERSONAL"}
+ tbody td:nth-child(3)::before{content:"PEQUEÑO"}
+ tbody td:nth-child(4)::before{content:"MEDIANO"}
+ tbody td:nth-child(5)::before{content:"FAMILIAR"}
+ .columns{grid-template-columns:1fr!important;gap:18px}
+ .menu-column{border:0;border-bottom:1px solid var(--linea);padding:0 2px 18px}
+ .menu-column:last-child{border:0;padding-bottom:0}
+ .menu-item{font-size:.94rem}
+ .order-panel{bottom:6px;padding:10px;border-radius:12px}
+ .whatsapp-btn{padding:12px 13px;font-size:.84rem}
+}
+@media print{
+ body{background:white}.panel{box-shadow:none;break-inside:avoid}
+ nav{display:none}header{background:var(--vino)!important;print-color-adjust:exact}
+}
+
+/* Pedido por WhatsApp */
+.order-controls{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:7px;font:12px Arial,sans-serif}
+.order-controls input{width:48px;padding:5px 3px;border:1px solid #c9b18d;border-radius:5px;text-align:center;background:#fffdf7;color:#241a15}
+.order-controls button{border:0;border-radius:5px;background:var(--vino);color:#fff;padding:6px 9px;font-weight:700;cursor:pointer}
+.menu-item .order-controls{justify-content:flex-end;flex-wrap:wrap}
+td .order-controls{margin-top:5px}
+.order-bar{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#510b11;color:#fff8e9;padding:10px 4%;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 -5px 22px #0003;font:14px Arial,sans-serif}
+.order-bar button{border:0;border-radius:22px;background:#e3bd73;color:#3d1710;padding:10px 16px;font-weight:800;cursor:pointer}
+.order-panel{position:fixed;z-index:11;bottom:65px;right:14px;width:min(390px,calc(100% - 28px));max-height:65vh;overflow:auto;background:#fff8e9;border:1px solid #c69b52;border-radius:12px;padding:17px;box-shadow:0 8px 35px #0004;color:#2b211b;font:14px Arial,sans-serif;display:none}
+.order-panel.open{display:block}.order-panel h3{margin:0 0 12px;color:var(--vino)}
+.cart-line{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-bottom:1px solid #e4d4b9;padding:9px 0}
+.cart-line button{border:0;background:#ead9bd;border-radius:5px;padding:5px 8px;cursor:pointer}
+.cart-total{font-weight:800;text-align:right;padding:12px 0;color:var(--vino)}
+@media(max-width:600px){.order-bar{font-size:12px;gap:7px}.order-bar button{padding:9px 12px}.menu-item .order-controls{justify-content:flex-start}}
+
+
+.whatsapp-top-wrap{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;justify-content:center;padding:0;background:transparent}
+.whatsapp-top{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-width:230px;padding:17px 23px;border:3px solid #fff;border-radius:999px;
+  background:#168b4b;color:#fff;text-decoration:none;font:900 1rem Arial,sans-serif;
+  box-shadow:0 7px 22px rgba(0,0,0,.35);touch-action:manipulation}
+.whatsapp-top:active{transform:scale(.97)}
+@media(max-width:600px){
+ .whatsapp-top-wrap{left:12px;right:12px;bottom:12px}
+ .whatsapp-top{width:100%;min-width:0;padding:16px 18px;font-size:1rem}
+ body{padding-bottom:76px}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Pepe<span>Roni</span> 🍕</div>
+  <div class="tagline">P I Z Z E R Í A</div>
+  <h1>Nuestra Carta · Nuestro Menú</h1>
+  <p>Sabor que enamora · Horneado en horno de leña</p>
+</header>
+
+<div class="whatsapp-top-wrap">
+  <a class="whatsapp-top" href="#" onclick="sendWhatsApp(); return false;" aria-label="Enviar los productos seleccionados por WhatsApp">
+    <span aria-hidden="true">☏</span> PEDIR POR WHATSAPP
+  </a>
+</div>
+
+<nav aria-label="Secciones de la carta">
+  <a href="#pizzas">Pizzas</a><a href="#postres">Postres</a>
+  <a href="#vinos">Vinos</a><a href="#cocteles">Cócteles</a><a href="#bebidas">Bebidas</a>
+</nav>
+<main>
+<section class="panel" id="pizzas">
+  <h2 class="section-title">Nuestras Pizzas</h2>
+  <p class="section-sub">Elige tu favorita y disfruta cada porción</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Pizza e ingredientes</th><th>Personal</th><th>Pequeño</th><th>Mediano</th><th>Familiar</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pepperoni</strong><small>Salsa de tomate, queso mozzarella y pepperoni.</small></td><td class="price">S/ 15<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Pepperoni Personal" onclick="changeQty('pizza-1-1',-1)">−</button><output id="qty-pizza-1-1">0</output><button type="button" aria-label="Agregar Pepperoni Personal" onclick="changeQty('pizza-1-1',1)">+</button></span></div></td><td class="price">S/ 25<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Pepperoni Pequeño" onclick="changeQty('pizza-1-2',-1)">−</button><output id="qty-pizza-1-2">0</output><button type="button" aria-label="Agregar Pepperoni Pequeño" onclick="changeQty('pizza-1-2',1)">+</button></span></div></td><td class="price">S/ 35<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Pepperoni Mediano" onclick="changeQty('pizza-1-3',-1)">−</button><output id="qty-pizza-1-3">0</output><button type="button" aria-label="Agregar Pepperoni Mediano" onclick="changeQty('pizza-1-3',1)">+</button></span></div></td><td class="price">S/ 45<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Pepperoni Familiar" onclick="changeQty('pizza-1-4',-1)">−</button><output id="qty-pizza-1-4">0</output><button type="button" aria-label="Agregar Pepperoni Familiar" onclick="changeQty('pizza-1-4',1)">+</button></span></div></td></tr>
+      <tr><td><strong>Americana</strong><small>Salsa de tomate, queso mozzarella, jamón y jamón inglés.</small></td><td class="price">S/ 15<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Americana Personal" onclick="changeQty('pizza-2-1',-1)">−</button><output id="qty-pizza-2-1">0</output><button type="button" aria-label="Agregar Americana Personal" onclick="changeQty('pizza-2-1',1)">+</button></span></div></td><td class="price">S/ 25<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Americana Pequeño" onclick="changeQty('pizza-2-2',-1)">−</button><output id="qty-pizza-2-2">0</output><button type="button" aria-label="Agregar Americana Pequeño" onclick="changeQty('pizza-2-2',1)">+</button></span></div></td><td class="price">S/ 35<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Americana Mediano" onclick="changeQty('pizza-2-3',-1)">−</button><output id="qty-pizza-2-3">0</output><button type="button" aria-label="Agregar Americana Mediano" onclick="changeQty('pizza-2-3',1)">+</button></span></div></td><td class="price">S/ 45<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Americana Familiar" onclick="changeQty('pizza-2-4',-1)">−</button><output id="qty-pizza-2-4">0</output><button type="button" aria-label="Agregar Americana Familiar" onclick="changeQty('pizza-2-4',1)">+</button></span></div></td></tr>
+      <tr><td><strong>Vegetariana</strong><small>Champiñones, aceitunas, pimiento y cebolla.</small></td><td class="price">S/ 15<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Vegetariana Personal" onclick="changeQty('pizza-3-1',-1)">−</button><output id="qty-pizza-3-1">0</output><button type="button" aria-label="Agregar Vegetariana Personal" onclick="changeQty('pizza-3-1',1)">+</button></span></div></td><td class="price">S/ 25<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Vegetariana Pequeño" onclick="changeQty('pizza-3-2',-1)">−</button><output id="qty-pizza-3-2">0</output><button type="button" aria-label="Agregar Vegetariana Pequeño" onclick="changeQty('pizza-3-2',1)">+</button></span></div></td><td class="price">S/ 35<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Vegetariana Mediano" onclick="changeQty('pizza-3-3',-1)">−</button><output id="qty-pizza-3-3">0</output><button type="button" aria-label="Agregar Vegetariana Mediano" onclick="changeQty('pizza-3-3',1)">+</button></span></div></td><td class="price">S/ 45<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Vegetariana Familiar" onclick="changeQty('pizza-3-4',-1)">−</button><output id="qty-pizza-3-4">0</output><button type="button" aria-label="Agregar Vegetariana Familiar" onclick="changeQty('pizza-3-4',1)">+</button></span></div></td></tr>
+      <tr><td><strong>La Diablita</strong><small>Calabresa, jamón ahumado y paprika picante.</small></td><td class="price">S/ 15<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar La Diablita Personal" onclick="changeQty('pizza-4-1',-1)">−</button><output id="qty-pizza-4-1">0</output><button type="button" aria-label="Agregar La Diablita Personal" onclick="changeQty('pizza-4-1',1)">+</button></span></div></td><td class="price">S/ 25<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar La Diablita Pequeño" onclick="changeQty('pizza-4-2',-1)">−</button><output id="qty-pizza-4-2">0</output><button type="button" aria-label="Agregar La Diablita Pequeño" onclick="changeQty('pizza-4-2',1)">+</button></span></div></td><td class="price">S/ 35<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar La Diablita Mediano" onclick="changeQty('pizza-4-3',-1)">−</button><output id="qty-pizza-4-3">0</output><button type="button" aria-label="Agregar La Diablita Mediano" onclick="changeQty('pizza-4-3',1)">+</button></span></div></td><td class="price">S/ 45<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar La Diablita Familiar" onclick="changeQty('pizza-4-4',-1)">−</button><output id="qty-pizza-4-4">0</output><button type="button" aria-label="Agregar La Diablita Familiar" onclick="changeQty('pizza-4-4',1)">+</button></span></div></td></tr>
+      <tr><td><strong class="premium">Presidencial <span class="premium">(Premium +S/ 3)</span></strong><small>Jamón, salchicha, tocino, pepperoni y aderezos especiales.</small></td><td class="price premium">S/ 18<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Presidencial (Premium +S/ 3) Personal" onclick="changeQty('pizza-5-1',-1)">−</button><output id="qty-pizza-5-1">0</output><button type="button" aria-label="Agregar Presidencial (Premium +S/ 3) Personal" onclick="changeQty('pizza-5-1',1)">+</button></span></div></td><td class="price premium">S/ 28<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Presidencial (Premium +S/ 3) Pequeño" onclick="changeQty('pizza-5-2',-1)">−</button><output id="qty-pizza-5-2">0</output><button type="button" aria-label="Agregar Presidencial (Premium +S/ 3) Pequeño" onclick="changeQty('pizza-5-2',1)">+</button></span></div></td><td class="price premium">S/ 38<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Presidencial (Premium +S/ 3) Mediano" onclick="changeQty('pizza-5-3',-1)">−</button><output id="qty-pizza-5-3">0</output><button type="button" aria-label="Agregar Presidencial (Premium +S/ 3) Mediano" onclick="changeQty('pizza-5-3',1)">+</button></span></div></td><td class="price premium">S/ 48<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Presidencial (Premium +S/ 3) Familiar" onclick="changeQty('pizza-5-4',-1)">−</button><output id="qty-pizza-5-4">0</output><button type="button" aria-label="Agregar Presidencial (Premium +S/ 3) Familiar" onclick="changeQty('pizza-5-4',1)">+</button></span></div></td></tr>
+      <tr><td><strong>Parrillera con chimichurri</strong><small>Jamón ahumado, salchicha, chorizo, pepperoni y chimichurri artesanal.</small></td><td class="price">S/ 15<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Parrillera con chimichurri Personal" onclick="changeQty('pizza-6-1',-1)">−</button><output id="qty-pizza-6-1">0</output><button type="button" aria-label="Agregar Parrillera con chimichurri Personal" onclick="changeQty('pizza-6-1',1)">+</button></span></div></td><td class="price">S/ 25<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Parrillera con chimichurri Pequeño" onclick="changeQty('pizza-6-2',-1)">−</button><output id="qty-pizza-6-2">0</output><button type="button" aria-label="Agregar Parrillera con chimichurri Pequeño" onclick="changeQty('pizza-6-2',1)">+</button></span></div></td><td class="price">S/ 35<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Parrillera con chimichurri Mediano" onclick="changeQty('pizza-6-3',-1)">−</button><output id="qty-pizza-6-3">0</output><button type="button" aria-label="Agregar Parrillera con chimichurri Mediano" onclick="changeQty('pizza-6-3',1)">+</button></span></div></td><td class="price">S/ 45<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Parrillera con chimichurri Familiar" onclick="changeQty('pizza-6-4',-1)">−</button><output id="qty-pizza-6-4">0</output><button type="button" aria-label="Agregar Parrillera con chimichurri Familiar" onclick="changeQty('pizza-6-4',1)">+</button></span></div></td></tr>
+      <tr><td><strong class="premium">Pizza al Gusto <span class="premium">(Premium +S/ 3)</span></strong><small>Elige 4 ingredientes a tu preferencia.</small></td><td class="price premium">S/ 18<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Pizza al Gusto (Premium +S/ 3) Personal" onclick="changeQty('pizza-7-1',-1)">−</button><output id="qty-pizza-7-1">0</output><button type="button" aria-label="Agregar Pizza al Gusto (Premium +S/ 3) Personal" onclick="changeQty('pizza-7-1',1)">+</button></span></div></td><td class="price premium">S/ 28<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Pizza al Gusto (Premium +S/ 3) Pequeño" onclick="changeQty('pizza-7-2',-1)">−</button><output id="qty-pizza-7-2">0</output><button type="button" aria-label="Agregar Pizza al Gusto (Premium +S/ 3) Pequeño" onclick="changeQty('pizza-7-2',1)">+</button></span></div></td><td class="price premium">S/ 38<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Pizza al Gusto (Premium +S/ 3) Mediano" onclick="changeQty('pizza-7-3',-1)">−</button><output id="qty-pizza-7-3">0</output><button type="button" aria-label="Agregar Pizza al Gusto (Premium +S/ 3) Mediano" onclick="changeQty('pizza-7-3',1)">+</button></span></div></td><td class="price premium">S/ 48<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Pizza al Gusto (Premium +S/ 3) Familiar" onclick="changeQty('pizza-7-4',-1)">−</button><output id="qty-pizza-7-4">0</output><button type="button" aria-label="Agregar Pizza al Gusto (Premium +S/ 3) Familiar" onclick="changeQty('pizza-7-4',1)">+</button></span></div></td></tr>
+      <tr><td><strong>Tropical</strong><small>Jamón, salchicha y piña jugosa.</small></td><td class="price">S/ 15<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Tropical Personal" onclick="changeQty('pizza-8-1',-1)">−</button><output id="qty-pizza-8-1">0</output><button type="button" aria-label="Agregar Tropical Personal" onclick="changeQty('pizza-8-1',1)">+</button></span></div></td><td class="price">S/ 25<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Tropical Pequeño" onclick="changeQty('pizza-8-2',-1)">−</button><output id="qty-pizza-8-2">0</output><button type="button" aria-label="Agregar Tropical Pequeño" onclick="changeQty('pizza-8-2',1)">+</button></span></div></td><td class="price">S/ 35<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Tropical Mediano" onclick="changeQty('pizza-8-3',-1)">−</button><output id="qty-pizza-8-3">0</output><button type="button" aria-label="Agregar Tropical Mediano" onclick="changeQty('pizza-8-3',1)">+</button></span></div></td><td class="price">S/ 45<div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Tropical Familiar" onclick="changeQty('pizza-8-4',-1)">−</button><output id="qty-pizza-8-4">0</output><button type="button" aria-label="Agregar Tropical Familiar" onclick="changeQty('pizza-8-4',1)">+</button></span></div></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section class="panel" id="postres">
+  <h2 class="section-title">Postres</h2>
+  <p class="section-sub">Un dulce final para el momento perfecto</p>
+  <div class="columns" style="grid-template-columns:repeat(3,1fr)">
+    <div class="menu-item"><span>Tres Leches Moka</span><b>S/ 7</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Tres Leches Moka" onclick="changeQty('extra-1',-1)">−</button><output id="qty-extra-1">0</output><button type="button" aria-label="Agregar Tres Leches Moka" onclick="changeQty('extra-1',1)">+</button></span></div></div>
+    <div class="menu-item"><span>Tres Leches Vainilla</span><b>S/ 7</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Tres Leches Vainilla" onclick="changeQty('extra-2',-1)">−</button><output id="qty-extra-2">0</output><button type="button" aria-label="Agregar Tres Leches Vainilla" onclick="changeQty('extra-2',1)">+</button></span></div></div>
+    <div class="menu-item"><span>Tres Leches Chocolate</span><b>S/ 7</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Tres Leches Chocolate" onclick="changeQty('extra-3',-1)">−</button><output id="qty-extra-3">0</output><button type="button" aria-label="Agregar Tres Leches Chocolate" onclick="changeQty('extra-3',1)">+</button></span></div></div>
+  </div>
+</section>
+<section class="panel" id="bebidas">
+  <h2 class="section-title">Carta de Bebidas y Vinos</h2>
+  <p class="section-sub">El complemento perfecto para una buena pizza. ¡Salud!</p>
+  <div class="columns">
+    <div class="menu-column" id="vinos">
+      <h3>🍷 Vinos tintos</h3>
+      <div class="menu-item"><span>Intipalka</span><b>S/ 65</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Intipalka" onclick="changeQty('extra-4',-1)">−</button><output id="qty-extra-4">0</output><button type="button" aria-label="Agregar Intipalka" onclick="changeQty('extra-4',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Santa Elena</span><b>S/ 48</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Santa Elena" onclick="changeQty('extra-5',-1)">−</button><output id="qty-extra-5">0</output><button type="button" aria-label="Agregar Santa Elena" onclick="changeQty('extra-5',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Loma Negra</span><b>S/ 48</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Loma Negra" onclick="changeQty('extra-6',-1)">−</button><output id="qty-extra-6">0</output><button type="button" aria-label="Agregar Loma Negra" onclick="changeQty('extra-6',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Frontera</span><b>S/ 55</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Frontera" onclick="changeQty('extra-7',-1)">−</button><output id="qty-extra-7">0</output><button type="button" aria-label="Agregar Frontera" onclick="changeQty('extra-7',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Tabernero Gran Tinto</span><b>S/ 55</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Tabernero Gran Tinto" onclick="changeQty('extra-8',-1)">−</button><output id="qty-extra-8">0</output><button type="button" aria-label="Agregar Tabernero Gran Tinto" onclick="changeQty('extra-8',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Tabernero Cabernet Sauvignon</span><b>S/ 62</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Tabernero Cabernet Sauvignon" onclick="changeQty('extra-9',-1)">−</button><output id="qty-extra-9">0</output><button type="button" aria-label="Agregar Tabernero Cabernet Sauvignon" onclick="changeQty('extra-9',1)">+</button></span></div></div>
+    </div>
+    <div class="menu-column" id="cocteles">
+      <h3>🍸 Cócteles</h3>
+      <p class="note">(S/ 15.00 cada uno)</p>
+      <div class="menu-item"><span>Pisco Sour</span><b>S/ 15</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Pisco Sour" onclick="changeQty('extra-10',-1)">−</button><output id="qty-extra-10">0</output><button type="button" aria-label="Agregar Pisco Sour" onclick="changeQty('extra-10',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Maracuyá Sour</span><b>S/ 15</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Maracuyá Sour" onclick="changeQty('extra-11',-1)">−</button><output id="qty-extra-11">0</output><button type="button" aria-label="Agregar Maracuyá Sour" onclick="changeQty('extra-11',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Piña Colada</span><b>S/ 15</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Piña Colada" onclick="changeQty('extra-12',-1)">−</button><output id="qty-extra-12">0</output><button type="button" aria-label="Agregar Piña Colada" onclick="changeQty('extra-12',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Mojito</span><b>S/ 15</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Mojito" onclick="changeQty('extra-13',-1)">−</button><output id="qty-extra-13">0</output><button type="button" aria-label="Agregar Mojito" onclick="changeQty('extra-13',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Cuba Libre</span><b>S/ 15</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Cuba Libre" onclick="changeQty('extra-14',-1)">−</button><output id="qty-extra-14">0</output><button type="button" aria-label="Agregar Cuba Libre" onclick="changeQty('extra-14',1)">+</button></span></div></div>
+    </div>
+    <div class="menu-column">
+      <h3>🥤 Bebidas</h3>
+      <div class="menu-item"><span>Limonada</span><b>S/ 12.00</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Limonada" onclick="changeQty('extra-15',-1)">−</button><output id="qty-extra-15">0</output><button type="button" aria-label="Agregar Limonada" onclick="changeQty('extra-15',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Maracuyá</span><b>S/ 12.00</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Maracuyá" onclick="changeQty('extra-16',-1)">−</button><output id="qty-extra-16">0</output><button type="button" aria-label="Agregar Maracuyá" onclick="changeQty('extra-16',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Cerveza 350 ml <small style="display:inline;color:#8a171c">(Nuevo)</small></span><b>S/ 9.00</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Cerveza 350 ml (Nuevo)" onclick="changeQty('extra-17',-1)">−</button><output id="qty-extra-17">0</output><button type="button" aria-label="Agregar Cerveza 350 ml (Nuevo)" onclick="changeQty('extra-17',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Cerveza artesanal</span><b>S/ 12.00</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Cerveza artesanal" onclick="changeQty('extra-18',-1)">−</button><output id="qty-extra-18">0</output><button type="button" aria-label="Agregar Cerveza artesanal" onclick="changeQty('extra-18',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Infusiones</span><b>S/ 4.00</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Infusiones" onclick="changeQty('extra-19',-1)">−</button><output id="qty-extra-19">0</output><button type="button" aria-label="Agregar Infusiones" onclick="changeQty('extra-19',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Café</span><b>S/ 4.00</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Café" onclick="changeQty('extra-20',-1)">−</button><output id="qty-extra-20">0</output><button type="button" aria-label="Agregar Café" onclick="changeQty('extra-20',1)">+</button></span></div></div>
+      <div class="menu-item"><span>Té Piteado</span><b>S/ 18.00</b><div class="item-qty"><span class="qty-control"><button type="button" aria-label="Restar Té Piteado" onclick="changeQty('extra-21',-1)">−</button><output id="qty-extra-21">0</output><button type="button" aria-label="Agregar Té Piteado" onclick="changeQty('extra-21',1)">+</button></span></div></div>
+      <div class="promo">✦ Promo 2 × S/ 30.00 · ¡Nuevo!</div>
+    </div>
+  </div>
+  <p class="slogan">🍕 Pizza + bebida = momento perfecto 🍹</p>
+</section>
+<p class="note">Precios incluyen IGV · Horneado en horno de leña · ¡Gracias por tu preferencia!</p>
+</main>
+
+<section class="order-panel" aria-live="polite">
+  <div><strong id="cart-count">0 productos</strong><br><span id="cart-total">Total: S/ 0.00</span><br><small style="color:#6d5746">Usa + y − para elegir cantidades</small></div>
+  <button class="whatsapp-btn" id="send-order" type="button" disabled onclick="sendWhatsApp()">Enviar pedido por WhatsApp</button>
+</section>
+<script>
+const WHATSAPP_NUMBER = "51937550234";
+const products = {};
+function register(id,name,price,detail){
+  products[id]={name,price:Number(price),detail,qty:0};
+}
+register('pizza-1-1','Pepperoni',15,'Personal');
+register('pizza-1-2','Pepperoni',25,'Pequeño');
+register('pizza-1-3','Pepperoni',35,'Mediano');
+register('pizza-1-4','Pepperoni',45,'Familiar');
+register('pizza-2-1','Americana',15,'Personal');
+register('pizza-2-2','Americana',25,'Pequeño');
+register('pizza-2-3','Americana',35,'Mediano');
+register('pizza-2-4','Americana',45,'Familiar');
+register('pizza-3-1','Vegetariana',15,'Personal');
+register('pizza-3-2','Vegetariana',25,'Pequeño');
+register('pizza-3-3','Vegetariana',35,'Mediano');
+register('pizza-3-4','Vegetariana',45,'Familiar');
+register('pizza-4-1','La Diablita',15,'Personal');
+register('pizza-4-2','La Diablita',25,'Pequeño');
+register('pizza-4-3','La Diablita',35,'Mediano');
+register('pizza-4-4','La Diablita',45,'Familiar');
+register('pizza-5-1','Presidencial',18,'Personal');
+register('pizza-5-2','Presidencial',28,'Pequeño');
+register('pizza-5-3','Presidencial',38,'Mediano');
+register('pizza-5-4','Presidencial',48,'Familiar');
+register('pizza-6-1','Parrillera con chimichurri',15,'Personal');
+register('pizza-6-2','Parrillera con chimichurri',25,'Pequeño');
+register('pizza-6-3','Parrillera con chimichurri',35,'Mediano');
+register('pizza-6-4','Parrillera con chimichurri',45,'Familiar');
+register('pizza-7-1','Pizza al Gusto',18,'Personal');
+register('pizza-7-2','Pizza al Gusto',28,'Pequeño');
+register('pizza-7-3','Pizza al Gusto',38,'Mediano');
+register('pizza-7-4','Pizza al Gusto',48,'Familiar');
+register('pizza-8-1','Tropical',15,'Personal');
+register('pizza-8-2','Tropical',25,'Pequeño');
+register('pizza-8-3','Tropical',35,'Mediano');
+register('pizza-8-4','Tropical',45,'Familiar');
+register('extra-1','Tres Leches Moka',7,'');
+register('extra-2','Tres Leches Vainilla',7,'');
+register('extra-3','Tres Leches Chocolate',7,'');
+register('extra-4','Intipalka',65,'');
+register('extra-5','Santa Elena',48,'');
+register('extra-6','Loma Negra',48,'');
+register('extra-7','Frontera',55,'');
+register('extra-8','Tabernero Gran Tinto',55,'');
+register('extra-9','Tabernero Cabernet Sauvignon',62,'');
+register('extra-10','Pisco Sour',15,'');
+register('extra-11','Maracuyá Sour',15,'');
+register('extra-12','Piña Colada',15,'');
+register('extra-13','Mojito',15,'');
+register('extra-14','Cuba Libre',15,'');
+register('extra-15','Limonada',12,'');
+register('extra-16','Maracuyá',12,'');
+register('extra-17','Cerveza 350 ml',9,'');
+register('extra-18','Cerveza artesanal',12,'');
+register('extra-19','Infusiones',4,'');
+register('extra-20','Café',4,'');
+register('extra-21','Té Piteado',18,'');
+
+window.changeQty = function(id, delta) {
+  const product = products[id];
+  if (!product) return;
+  product.qty = Math.max(0, product.qty + delta);
+  const output = document.getElementById("qty-" + id);
+  if (output) output.textContent = String(product.qty);
+  window.updateCart();
+};
+
+window.updateCart = function() {
+  let count = 0;
+  let total = 0;
+  Object.values(products).forEach(function(product) {
+    count += product.qty;
+    total += product.qty * product.price;
+  });
+  const countElement = document.getElementById("cart-count");
+  const totalElement = document.getElementById("cart-total");
+  const sendButton = document.getElementById("send-order");
+  if (countElement) countElement.textContent = count + (count === 1 ? " producto" : " productos");
+  if (totalElement) totalElement.textContent = "Total: S/ " + total.toFixed(2);
+  if (sendButton) sendButton.disabled = count === 0;
+};
+
+window.sendWhatsApp = function() {
+  const selected = Object.values(products).filter(function(product) {
+    return product.qty > 0;
+  });
+  if (selected.length === 0) {
+    alert("Selecciona al menos un producto con el botón +.");
+    return;
+  }
+
+  let total = 0;
+  const lines = ["🍕 *PEDIDO - PEPERONI PIZZERÍA*", ""];
+  selected.forEach(function(product) {
+    const subtotal = product.qty * product.price;
+    total += subtotal;
+    const detail = product.detail ? " (" + product.detail + ")" : "";
+    lines.push("• " + product.name + detail + " x" + product.qty + " — S/ " + subtotal.toFixed(2));
+  });
+  lines.push("", "*TOTAL: S/ " + total.toFixed(2) + "*", "", "¡Gracias!");
+  const message = encodeURIComponent(lines.join("\n"));
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+
+  // Abrir WhatsApp a partir del toque del usuario, compatible con móvil.
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+};
+
+window.updateCart();
+</script>
+
+<footer>
+  <strong>PepeRoni Pizzería</strong>
+  Sabor que enamora · Gracias por tu preferencia
+</footer>
+
+</body>
+</html>
